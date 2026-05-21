@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}قوائم التقييم{% endblock %}
+{% block body_class %}judge-eval-lists-page-layout{% endblock %}
+{% block content %}
+<div class="page-header page-header--judge-eval-lists">
+  <h1><i class="fa-solid fa-file-excel fa-icon-title" aria-hidden="true"></i> {{ page_title | default('قوائم التقييم') }}</h1>
+  <p class="mt-tight">
+    {% include 'partials/control_hub_back.html' %}
+  </p>
+</div>
+
+{% if not has_exercise %}
+<section class="card judge-eval-lists-fill-card">
+  <p class="muted" dir="rtl" style="margin:0;">لا يوجد تمرين حالي في مساحة العمل لهذا المستخدم. افتح/أنشئ تمريناً أولاً.</p>
+</section>
+{% else %}
+<section class="card judge-eval-lists-fill-card">
+  <p class="judge-eval-units-summary" dir="rtl" role="status">
+    <span class="judge-eval-units-summary__item">قوائم التقييم: <strong>{{ unit_totals.total }}</strong></span>
+    <span class="judge-eval-units-summary__sep" aria-hidden="true">|</span>
+    <span class="judge-eval-units-summary__item judge-eval-units-summary__item--not-done">غير منجزة: <strong>{{ unit_totals.not_done }}</strong></span>
+  </p>
+  <div class="table-wrap">
+    <table class="judge-eval-units-table" dir="rtl" aria-label="مستويات الوحدات">
+      <thead>
+        <tr>
+          <th scope="col" class="eval-lists-table__seq">ت</th>
+          <th scope="col">مستوى الوحدة</th>
+          <th scope="col">عدد قوائم التقييم</th>
+          <th scope="col">غير منجزة</th>
+          <th scope="col">فتح</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in unit_rows %}
+        <tr>
+          <td class="eval-lists-table__seq">{{ loop.index }}</td>
+          <td class="judge-eval-unit-label">{{ r.label }}</td>
+          <td{% if r.total_count > 0 %} class="judge-eval-unit-total-cell"{% endif %}>{{ r.total_count }}</td>
+          <td{% if r.not_done_count > 0 %} class="judge-eval-unit-not-done-cell"{% endif %}>{{ r.not_done_count }}</td>
+          <td><a href="{{ url_for(unit_list_endpoint | default('views.judge_evaluation_lists'), unit_key=r.key) }}">فتح القوائم</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,17 @@
+# بيئة بايثون وملفات مؤقتة — يُفضّل إبقاؤها مستثناة (حجم كبير وغير محمول بين الأجهزة)
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+# أسرار محلية (مفاتيح، كلمات مرور) — لا تُرفع أبداً
+.env
+exercises.db
+
+# مخرجات PyInstaller / Inno Setup
+build/
+dist/
+dist_installer/
+*.spec.bak
